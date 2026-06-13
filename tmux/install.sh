@@ -7,8 +7,8 @@ SRC="$SCRIPT_DIR/.tmux.conf"
 DEST="$HOME/.tmux.conf"
 
 if ! command -v tmux &>/dev/null; then
-    echo "Error: tmux is not installed." >&2
-    exit 1
+    echo "tmux not found. Installing..."
+    sudo apt-get install -y tmux
 fi
 
 if [[ ! -f "$SRC" ]]; then
